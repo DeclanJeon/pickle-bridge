@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pickle-bridge"
+version = "0.1.0"
+description = "피클(Pickle) 모바일 AI 비서를 터미널과 AI 에이전트에서 호출하는 CLI 브리지"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Declan" }]
+keywords = ["pickle", "cli", "ai-assistant", "google-sheets", "apps-script", "mcp"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/DeclanJeon/pickle-bridge"
+
+[project.scripts]
+pickle = "pickle_bridge.cli:main"
+pickle-mcp = "pickle_bridge.mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pickle_bridge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

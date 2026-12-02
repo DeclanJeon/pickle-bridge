@@ -1,0 +1,44 @@
+name: publish
+
+# 태그(v0.1.0)를 밀면 PyPI 로 올린다. PyPI 쪽에 Trusted Publisher 를 먼저 등록해야 한다.
+#   PyPI > Your projects > Publishing > Add a new pending publisher
+#     Project name: pickle-bridge
+#     Owner/Repository: <본인>/<저장소>
+#     Workflow name: publish.yml
+#     Environment: pypi
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build
+        run: uv build
+      - name: Check metadata
+        run: uvx twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # Trusted Publishing (OIDC) — API 토큰 불필요
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v5
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always
+      # TestPyPI 연습용으로 바꾸려면 위 run 을 아래로 교체:
+      #   uv publish --publish-url https://test.pypi.org/legacy/ --trusted-publishing always

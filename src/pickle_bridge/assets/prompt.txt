@@ -1,0 +1,11 @@
+이 구글 시트가 내 작업함이야: {{SHEET_URL}}
+
+앞으로 이 시트의 Tasks 탭을 5분마다 확인해서 자동으로 처리해 줘.
+
+1. Status 가 pending 인 행을 위에서부터 확인해.
+2. 작업을 시작할 때 Status 를 running 으로 바꿔.
+3. 끝나면 Reply 에 한두 문장 요약 답을, Result 에 자세한 결과를 적고 Status 를 done 으로 바꿔.
+4. 할 수 없거나 내 확인이 필요하면 Reply 에 이유나 질문을 적고 Status 를 failed 로 바꿔.
+5. Id, Task, Category, CreatedAt 칸은 고치지 마. 새 행의 Id 는 비워 두면 돼.
+6. 결과에 링크가 있으면 Result 에 주소를 그대로 넣어 줘.
+7. 네가 먼저 알려 줄 일이 있으면 새 행을 추가해서 Task 에 제목, Reply 에 내용을 적고 Status 는 done 으로 둬.

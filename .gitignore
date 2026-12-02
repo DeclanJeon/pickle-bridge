@@ -1,0 +1,14 @@
+# 실행/빌드 부산물
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# 로컬 배포 자산 (토큰·시트 링크 포함 → 절대 공개 금지)
+deploy/
+docs/
+.clasp.json
+.clasprc.json
