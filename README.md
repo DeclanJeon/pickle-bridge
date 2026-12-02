@@ -24,17 +24,18 @@ PC 가 폴링해서 답변 출력
 ## 설치
 
 ```bash
-# pipx (권장: 격리 설치)
-pipx install .
+pipx install pickle-bridge        # 가장 간단
+uv tool install pickle-bridge     # uv 사용자
+pip install pickle-bridge         # 가상환경 안에서
+```
 
-# uv
-uv tool install .
-
-# pip
-pip install .
+소스에서 설치(개발):
+```bash
+pipx install .        # 또는: uv tool install --editable .
 ```
 
 설치하면 두 명령이 생깁니다: `pickle`, `pickle-mcp`.
+PyPI: https://pypi.org/project/pickle-bridge/
 
 ## 빠른 시작 (4단계, 약 5분)
 
@@ -141,7 +142,7 @@ tests/         목 웹앱 기반 테스트 (구글 계정 불필요)
 
 ## PyPI 공개 배포
 
-패키지 이름 `pickle-bridge` 는 아직 PyPI 에 없다(2026-12 기준 404 확인). 로컬 빌드·메타데이터 검사는 통과한다.
+패키지 이름 `pickle-bridge` 로 **공개 배포 완료** (2026-12-02, v0.1.0). 로컬 빌드·메타데이터 검사도 통과한다.
 
 ### A. GitHub Trusted Publishing (권장, 토큰 불필요)
 
