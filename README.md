@@ -103,6 +103,20 @@ free-pi / Claude Desktop 등에 등록:
 ```
 그러면 에이전트에게 "피클에게 물어봐: ○○" 이라고 말하면 됩니다.
 
+### 런타임별 등록 예시
+
+| 런타임 | 설정 파일 / 명령 |
+|---|---|
+| free-pi | `~/.free-pi/agent/mcp.json` → `mcpServers.pickle = {"command": "pickle-mcp"}` |
+| Claude Code | `claude mcp add --scope user pickle pickle-mcp` |
+| Codex | `~/.codex/config.toml` → `[mcp_servers.pickle]` / `command = "pickle-mcp"` / `args = []` |
+| opencode | `opencode.jsonc` → `"mcp": {"pickle": {"type": "local", "command": ["pickle-mcp"], "enabled": true}}` |
+| Hermes | `~/.hermes/config.yaml` → `mcp_servers: {pickle: {command: pickle-mcp, args: []}}` |
+| Gemini CLI | `~/.gemini/settings.json` → `mcpServers.pickle = {"command": "pickle-mcp"}` |
+
+GUI로 실행되는 앱은 PATH를 상속받지 않을 수 있으므로, 그런 환경에서는
+`/home/<user>/.local/bin/pickle-mcp` 처럼 **절대 경로**를 쓰는 편이 안전합니다.
+
 ## 보안
 
 - 웹앱이 "모든 사용자" 액세스입니다. **URL + TOKEN 이 곧 비밀번호**이므로 공유·커밋 금지.
